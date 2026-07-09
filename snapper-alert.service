@@ -1,0 +1,9 @@
+[Unit]
+Description=Notify user of Snapper cleanups
+
+[Service]
+ExecStart=/home/xaxeric/.local/bin/scripts/journal-notifier.sh
+Restart=always
+
+[Install]
+WantedBy=default.target
