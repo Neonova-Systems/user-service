@@ -1,0 +1,15 @@
+# opencode-bookjail.timer — fire the chapter extraction once per day
+#
+# Default: daily at 06:00.  Override with: systemctl --user edit opencode-bookjail.timer
+# (sets OnCalendar=) or set BOOKJAIL_DAILY_HOUR env var in the service.
+
+[Unit]
+Description=Daily book-chapter extraction (firejail-scoped)
+
+[Timer]
+OnCalendar=daily
+OnUnitActiveSec=24h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

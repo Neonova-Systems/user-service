@@ -1,0 +1,10 @@
+[Unit]
+Description=OpenCode Stow Timer - runs one knowledge-vault stow pass daily.
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

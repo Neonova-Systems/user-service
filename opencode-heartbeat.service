@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenCode Heartbeat – checks Helipod balance, disk usage, WhatsApp bridge, git status, and OpenCode process memory every 30 min.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /tmp/opencode-hb.lock /home/xaxeric/.config/opencode/scripts/opencode-heartbeat.sh
+
+[Install]
+WantedBy=default.target

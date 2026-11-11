@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenCode Stow - archives stale vault notes and self-heals tier markers.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /tmp/opencode-stow.lock /home/xaxeric/.config/opencode/scripts/opencode-stow.sh
+
+[Install]
+WantedBy=default.target

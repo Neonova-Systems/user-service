@@ -1,0 +1,18 @@
+# opencode-bookjail.service — one chapter extraction per run
+#
+# Runs opencode-bookjail.sh inside the opencode-bookjail firejail profile.
+# The timer fires on a schedule; each run extracts the next unread chapter.
+
+[Unit]
+Description=OpenCode book-chapter heartbeat (firejail-scoped)
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/xaxeric/.config/opencode/scripts/opencode-bookjail.sh
+# A failed run must not silently skip a chapter — leave the state file
+# untouched so the next fire retries the same chapter.
+RemainAfterExit=no
+
+[Install]
+WantedBy=default.target
