@@ -1,0 +1,11 @@
+[Unit]
+Description=OpenCode API server (bound to Tailscale IP)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/opencode serve --hostname 100.87.196.70 --port 49374 --service
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
